@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Luxury Dental Theme */
+    --background: 0 0% 100%;
+    --foreground: 220 25% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 14%;
+
+    /* Deep Navy - Primary */
+    --primary: 220 35% 15%;
+    --primary-foreground: 40 20% 98%;
+
+    /* Champagne Gold - Accent */
+    --accent: 43 45% 59%;
+    --accent-foreground: 220 25% 14%;
+
+    /* Soft Sky Blue - Secondary */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 220 25% 14%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 43 45% 59%;
+
+    --radius: 0.75rem;
+
+    /* Custom luxury tokens */
+    --gold: 43 45% 59%;
+    --gold-light: 43 50% 75%;
+    --gold-dark: 43 45% 45%;
+    --navy: 220 35% 15%;
+    --navy-light: 220 25% 25%;
+    --cream: 40 20% 98%;
+    --sky: 200 60% 94%;
+    --sky-dark: 200 50% 85%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(43 45% 59%), hsl(43 50% 70%));
+    --gradient-navy: linear-gradient(135deg, hsl(220 35% 15%), hsl(220 25% 25%));
+    --gradient-hero: linear-gradient(180deg, hsl(220 35% 15% / 0.9), hsl(220 35% 15% / 0.7));
+    --gradient-premium: linear-gradient(135deg, hsl(220 35% 15%), hsl(220 25% 20%));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(220 25% 14% / 0.08);
+    --shadow-card: 0 10px 40px -10px hsl(220 25% 14% / 0.1);
+    --shadow-gold: 0 8px 30px -8px hsl(43 45% 59% / 0.3);
+    --shadow-elevated: 0 20px 50px -15px hsl(220 25% 14% / 0.15);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 43 45% 59%;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 40 20% 98%;
+
+    --card: 220 25% 10%;
+    --card-foreground: 40 20% 98%;
+
+    --popover: 220 25% 10%;
+    --popover-foreground: 40 20% 98%;
+
+    --primary: 40 20% 98%;
+    --primary-foreground: 220 35% 15%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 40 20% 98%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 43 45% 59%;
+    --accent-foreground: 220 25% 14%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 43 45% 59%;
+
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 40 20% 98%;
+    --sidebar-primary: 43 45% 59%;
+    --sidebar-primary-foreground: 220 25% 14%;
+    --sidebar-accent: 220 20% 18%;
+    --sidebar-accent-foreground: 40 20% 98%;
+    --sidebar-border: 220 20% 20%;
+    --sidebar-ring: 43 45% 59%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+
+  .bg-gradient-gold {
+    background-image: var(--gradient-gold);
+  }
+
+  .bg-gradient-navy {
+    background-image: var(--gradient-navy);
+  }
+
+  .bg-gradient-premium {
+    background-image: var(--gradient-premium);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .luxury-card {
+    @apply bg-card rounded-xl shadow-card border border-border/50 transition-all duration-300;
+  }
+
+  .luxury-card:hover {
+    @apply shadow-elevated -translate-y-1;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .container-luxury {
+    @apply container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
+}
