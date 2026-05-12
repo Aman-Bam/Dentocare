@@ -133,37 +133,16 @@ const BookAppointment = () => {
 
     setIsSubmitting(true);
 
-    try {
-      const { data, error } = await supabase.functions.invoke("book-appointment", {
-        body: {
-          name: formData.name.trim(),
-          phone: formData.phone.trim(),
-          email: formData.email.trim(),
-          treatment: formData.treatment,
-          preferred_date: format(date, "yyyy-MM-dd"),
-          preferred_time: formData.timeSlot,
-          message: formData.message.trim(),
-        },
-      });
-
-      if (error) throw error;
-
+    // Mocking successful booking for demonstration purposes
+    setTimeout(() => {
       toast({
         title: "Booking Successful!",
         description: "We'll contact you within 24 hours to confirm.",
       });
 
       navigate("/booking-success");
-    } catch (error: any) {
-      console.error("Booking error:", error);
-      toast({
-        title: "Booking Failed",
-        description: error.message || "Please try again or contact us directly.",
-        variant: "destructive",
-      });
-    } finally {
       setIsSubmitting(false);
-    }
+    }, 1000);
   };
 
   return (
